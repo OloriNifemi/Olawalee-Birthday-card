@@ -31,11 +31,7 @@ body {
   min-height: 100vh;
   overflow-x: hidden;
 }
-
-/* particles */
 #particles { position: fixed; inset: 0; z-index: 0; pointer-events: none; }
-
-/* floating hearts */
 .floating-hearts { position: fixed; inset: 0; z-index: 1; pointer-events: none; overflow: hidden; }
 .heart {
   position: absolute; bottom: -60px; opacity: 0;
@@ -48,8 +44,6 @@ body {
   90%  { opacity: 0.2; }
   100% { transform: translateY(-110vh) rotate(20deg) scale(1.1); opacity: 0; }
 }
-
-/* confetti */
 .confetti-wrap { position: fixed; inset: 0; z-index: 100; pointer-events: none; overflow: hidden; }
 .confetti-piece {
   position: absolute; top: -20px;
@@ -59,8 +53,6 @@ body {
   0%   { transform: translateY(0) rotate(0deg); opacity: 1; }
   100% { transform: translateY(110vh) rotate(720deg); opacity: 0; }
 }
-
-/* music button */
 .music-btn {
   position: fixed; top: 1.2rem; right: 1.4rem; z-index: 200;
   background: rgba(255,255,255,0.05);
@@ -75,14 +67,10 @@ body {
 .music-btn:hover { background: rgba(255,255,255,0.1); border-color: rgba(255,255,255,0.35); color: #fff; }
 .music-btn.playing .music-icon { animation: pulse 0.8s ease-in-out infinite alternate; }
 @keyframes pulse { to { opacity: 0.2; } }
-
-/* page */
 .page {
   position: relative; z-index: 10; display: flex; flex-direction: column;
   align-items: center; padding: 4rem 1.5rem 3rem; min-height: 100vh;
 }
-
-/* hero */
 .hero { text-align: center; margin-bottom: 2.5rem; }
 .hero-sub {
   font-family: var(--font-mono); font-size: 0.7rem; letter-spacing: 0.35em;
@@ -107,8 +95,6 @@ body {
   background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
   margin: 0 auto;
 }
-
-/* glass card */
 .card-wrap { width: 100%; max-width: 680px; margin-bottom: 2.5rem; }
 .glass-card {
   position: relative;
@@ -129,8 +115,6 @@ body {
 .top-right   { top: 1.2rem; right: 1.2rem; }
 .bottom-left { bottom: 1.2rem; left: 1.2rem; }
 .bottom-right{ bottom: 1.2rem; right: 1.2rem; }
-
-/* soft white glow border pulse */
 .card-glow {
   position: absolute; inset: -1px; border-radius: 20px;
   border: 1px solid transparent;
@@ -140,8 +124,6 @@ body {
   pointer-events: none; animation: glowPulse 4s ease-in-out infinite;
 }
 @keyframes glowPulse { 0%,100%{opacity:0.5} 50%{opacity:1} }
-
-/* typewriter */
 .typewriter {
   font-family: var(--font-body); font-size: clamp(1.05rem,2.5vw,1.35rem);
   font-weight: 600; font-style: italic; color: var(--white);
@@ -151,8 +133,6 @@ body {
   animation: blink 0.75s step-end infinite;
 }
 @keyframes blink { 50%{border-color:transparent} }
-
-/* message */
 .message-body { transition: opacity 0.8s ease; }
 .message-body p {
   font-family: var(--font-body); font-size: clamp(1rem,2.2vw,1.15rem);
@@ -165,8 +145,6 @@ body {
   text-align: center; padding: 1rem 0 0.4rem;
   border-top: 1px solid rgba(255,255,255,0.1); margin-top: 0.5rem; margin-bottom: 0;
 }
-
-/* cta */
 .cta-section {
   display: flex; flex-direction: column; align-items: center; gap: 0.7rem; margin-bottom: 3rem;
 }
@@ -194,22 +172,17 @@ body {
   font-family: var(--font-mono); font-size: 0.66rem;
   letter-spacing: 0.15em; color: var(--muted); text-transform: uppercase;
 }
-
-/* footer */
 .footer { text-align: center; padding-bottom: 1rem; }
 .footer p {
   font-family: var(--font-mono); font-size: 0.7rem;
   letter-spacing: 0.2em; color: var(--muted); margin-bottom: 0.6rem;
 }
 .footer-line { display: block; width: 40px; height: 1px; background: var(--border); margin: 0 auto; }
-
-/* fade in */
 .fade-in-up {
   opacity: 0; transform: translateY(24px);
   animation: fadeInUp 0.9s cubic-bezier(0.22,1,0.36,1) forwards;
 }
 @keyframes fadeInUp { to { opacity: 1; transform: translateY(0); } }
-
 @media (max-width: 600px) {
   .card-inner { padding: 2rem 1.4rem; }
   .page { padding: 3rem 1rem 2.5rem; }
@@ -276,10 +249,25 @@ body {
 
 </main>
 
-<iframe width="0" height="0"
-  src="https://www.youtube.com/embed/Oa_RSwwpPaA?autoplay=1&loop=1&playlist=Oa_RSwwpPaA"
-  allow="autoplay">
-</iframe>
+<div id="ytContainer" style="position:fixed;bottom:-9999px;left:-9999px;width:1px;height:1px;"></div>
+
+<script>
+var ytPlayer = null;
+var ytReady = false;
+
+window.onYouTubeIframeAPIReady = function() {
+  ytPlayer = new YT.Player('ytContainer', {
+    height: '1',
+    width: '1',
+    videoId: 'Oa_RSwwpPaA',
+    playerVars: { autoplay: 0, loop: 1, playlist: 'Oa_RSwwpPaA', controls: 0 },
+    events: {
+      onReady: function() { ytReady = true; ytPlayer.setVolume(50); }
+    }
+  });
+};
+</script>
+<script src="https://www.youtube.com/iframe_api"></script>
 
 <script>
 (function initTypewriter() {
@@ -375,21 +363,22 @@ document.getElementById('bdayBtn').addEventListener('click', function () {
 });
 
 (function initMusic() {
-  const btn   = document.getElementById('musicBtn');
-  const audio = document.getElementById('bgMusic');
+  const btn = document.getElementById('musicBtn');
   let playing = false;
-  audio.volume = 0.35;
+
   btn.addEventListener('click', () => {
+    if (!ytReady) {
+      btn.querySelector('.music-label').textContent = 'Loading...';
+      setTimeout(() => btn.querySelector('.music-label').textContent = 'Music', 2000);
+      return;
+    }
     if (!playing) {
-      audio.play().then(() => {
-        playing = true;
-        btn.classList.add('playing');
-        btn.querySelector('.music-label').textContent = 'Pause';
-      }).catch(() => {
-        btn.querySelector('.music-label').textContent = 'No audio';
-      });
+      ytPlayer.playVideo();
+      playing = true;
+      btn.classList.add('playing');
+      btn.querySelector('.music-label').textContent = 'Pause';
     } else {
-      audio.pause();
+      ytPlayer.pauseVideo();
       playing = false;
       btn.classList.remove('playing');
       btn.querySelector('.music-label').textContent = 'Music';
